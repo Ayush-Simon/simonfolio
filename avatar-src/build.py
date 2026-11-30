@@ -149,8 +149,8 @@ def head(expr="open"):
           fill="url(#skinFace)" stroke="{SKIN_LINE}" stroke-width="3"/>
     <!-- soft light on the forehead and cheeks (the 3D bit) -->
     <ellipse cx="372" cy="292" rx="60" ry="30" fill="#fff" opacity=".12" filter="url(#blur8)"/>
-    <ellipse cx="322" cy="398" rx="20" ry="11" fill="#e2765a" opacity=".22"/>
-    <ellipse cx="478" cy="398" rx="20" ry="11" fill="#e2765a" opacity=".22"/>
+    <ellipse cx="322" cy="398" rx="20" ry="11" fill="#e2765a" opacity=".18" filter="url(#blur3)"/>
+    <ellipse cx="478" cy="398" rx="20" ry="11" fill="#e2765a" opacity=".18" filter="url(#blur3)"/>
 
     <!-- brows -->
     <g{brow_lift}>
@@ -177,9 +177,9 @@ def head(expr="open"):
     </g>
 
     <!-- smile -->
-    <path d="M364 458 Q400 490 436 458 Q400 467 364 458 Z" fill="#5c1f1a"/>
-    <path d="M369 460 Q400 469 431 460 L428 467 Q400 476 372 467 Z" fill="#fffdf8"/>
-    <path d="M378 482 Q400 491 422 482" fill="none" stroke="#c3735c" stroke-width="3" stroke-linecap="round" opacity=".85"/>
+    <path d="M359 452 Q395 468 439 448 C427 481 388 494 359 452 Z" fill="#5c1f1a"/>
+    <path d="M364 455 Q397 467 434 452 Q424 465 402 468 Q380 469 364 455 Z" fill="#fffdf8"/>
+    <path d="M382 482 Q399 487 416 480" fill="none" stroke="#c3735c" stroke-width="3" stroke-linecap="round" opacity=".85"/>
 
     <!-- hair: thick, swept up and back, short at the sides -->
     <path d="M272 348 C263 302 263 254 286 218 C298 198 314 186 332 178 C342 162 364 151 388 153
@@ -222,6 +222,10 @@ def torso():
     <path d="{collar}" fill="url(#collarGrad)" stroke="#b5ae9f" stroke-width="2.5" stroke-linejoin="round"/>
     <path d="{mirror(collar)}" fill="url(#collarGrad)" stroke="#b5ae9f" stroke-width="2.5" stroke-linejoin="round"/>
     <path d="M400 656 L400 730" stroke="#b2ab9b" stroke-width="2.5"/>
+    <!-- chest pocket with a stitched waveform -->
+    <path d="M462 687 Q486 691 512 687 L509 729 Q487 745 464 730 Z" fill="#c6beac" stroke="{SHIRT_LINE}" stroke-width="2"/>
+    <path d="M467 693 Q486 696 507 692" fill="none" stroke="#f2ecde" stroke-width="2"/>
+    <path d="M472 714 H478 L482 707 L487 720 L492 705 L496 713 H502" fill="none" stroke="#a6442f" stroke-width="3.5" stroke-linejoin="round"/>
     <!-- left arm at the side: sleeve, white cuff, forearm -->
     <path d="M252 702 Q250 780 246 860" fill="none" stroke="{SHIRT_LINE}" stroke-width="2.5" opacity=".7"/>
     <path d="M181 770 Q216 760 252 772 L250 794 Q214 782 181 792 Z" fill="url(#collarGrad)" stroke="#b5ae9f" stroke-width="2"/>
@@ -248,15 +252,18 @@ def sleeve(cx, cy, angle, w=82, h=104):
 
 
 def open_hand(x, y):
-    fingers = [((x - 28, y - 30), (x - 42, y - 90)), ((x - 8, y - 40), (x - 12, y - 108)),
-               ((x + 12, y - 38), (x + 20, y - 102)), ((x + 30, y - 24), (x + 48, y - 78)),
-               ((x - 40, y + 10), (x - 80, y - 14))]
-    outl = "".join(f'<path d="M{a[0]} {a[1]} L{b[0]} {b[1]}"/>' for a, b in fingers)
+    # A continuous silhouette keeps the fingers connected at thumbnail sizes.
     return f"""
-    <g fill="none" stroke="{SKIN_LINE}" stroke-width="31" stroke-linecap="round">{outl}</g>
-    <ellipse cx="{x}" cy="{y}" rx="50" ry="56" transform="rotate(10 {x} {y})" fill="url(#skinFace)" stroke="{SKIN_LINE}" stroke-width="3"/>
-    <g fill="none" stroke="#d59160" stroke-width="24" stroke-linecap="round">{outl.replace(f'M{x-40} {y+10}', f'M{x-34} {y+6}')}</g>
-    <g fill="none" stroke="#eaa774" stroke-width="7" stroke-linecap="round" opacity=".5">{''.join(f'<path d="M{b[0]-3} {b[1]+6} L{(a[0]+b[0])/2-3} {(a[1]+b[1])/2}"/>' for a, b in fingers[:4])}</g>"""
+    <g transform="translate({x} {y}) rotate(7)" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M-28 45 C-38 34 -42 16 -54 5 L-76 -13 C-86 -24 -76 -37 -65 -32
+               L-39 -16 L-48 -77 C-51 -96 -34 -101 -30 -83 L-20 -42
+               L-23 -102 C-24 -120 -6 -120 -5 -103 L0 -43 L6 -109
+               C8 -125 25 -122 24 -106 L19 -40 L31 -86 C36 -103 51 -97 47 -81
+               L38 -22 C37 1 43 21 28 42 Q5 63 -28 45 Z"
+            fill="url(#skinFace)" stroke="{SKIN_LINE}" stroke-width="3.5"/>
+      <path d="M-35 -13 Q-10 -5 -10 20 M-16 -27 Q3 -17 22 -26 M-4 36 Q10 41 22 32"
+            fill="none" stroke="{SKIN_LINE}" opacity=".52" stroke-width="2.8"/>
+    </g>"""
 
 
 # ---------------------------------------------------------------- poses
@@ -301,40 +308,61 @@ def headphones():
   </g>"""
 
 
-def jog(cx, cy):
+def flx4_deck(cx):
+    pads = "".join(
+        f'<rect x="{cx-50+col*25}" y="{246+row*18}" width="21" height="14" rx="3" fill="#df9b68" stroke="#151519" stroke-width="2"/>'
+        for row in range(2) for col in range(4)
+    )
     return f"""
-    <ellipse cx="{cx}" cy="{cy+8}" rx="104" ry="38" fill="#0b0b0d"/>
-    <ellipse cx="{cx}" cy="{cy}" rx="100" ry="36" fill="url(#platter)" stroke="#0a0a0c" stroke-width="2"/>
-    <ellipse cx="{cx}" cy="{cy}" rx="76" ry="27" fill="none" stroke="#4a4a52" stroke-width="1.5"/>
-    <ellipse cx="{cx}" cy="{cy}" rx="56" ry="20" fill="none" stroke="#4a4a52" stroke-width="1.5"/>
-    <ellipse cx="{cx}" cy="{cy}" rx="30" ry="11" fill="{ACCENT}"/>
-    <ellipse cx="{cx-6}" cy="{cy-3}" rx="12" ry="4" fill="#fff" opacity=".35"/>
-    <path d="M{cx} {cy-11} L{cx+40} {cy-28}" stroke="#d9d9de" stroke-width="3" stroke-linecap="round"/>"""
+    <g>
+      <circle cx="{cx}" cy="147" r="79" fill="#17181b" stroke="#66676c" stroke-width="3"/>
+      <circle cx="{cx}" cy="147" r="72" fill="url(#platter)" stroke="#adaeb2" stroke-width="2" stroke-dasharray="2 4"/>
+      <circle cx="{cx}" cy="147" r="61" fill="#2c2d31" stroke="#111216" stroke-width="3"/>
+      <path d="M{cx-49} 117 A58 58 0 0 1 {cx+26} 95" fill="none" stroke="#77777d" stroke-width="2"/>
+      <rect x="{cx-69}" y="38" width="19" height="9" rx="4" fill="#e9a261"/>
+      <rect x="{cx-46}" y="38" width="19" height="9" rx="4" fill="#e9a261"/>
+      {pads}
+      <circle cx="{cx-78}" cy="246" r="8" fill="#202126" stroke="#efa258" stroke-width="3"/>
+      <circle cx="{cx-78}" cy="272" r="8" fill="#202126" stroke="#79c78c" stroke-width="3"/>
+      <path d="M{cx+88} 179 v86" stroke="#818187" stroke-width="3"/>
+      <rect x="{cx+79}" y="214" width="18" height="8" rx="2" fill="#b0afb1"/>
+    </g>"""
 
 
 def controller():
-    pads_l = "".join(f'<rect x="{168+i*34}" y="812" width="28" height="12" rx="3" fill="{c}"/>' for i, c in enumerate([ACCENT, "#ffb02e", "#2ec4b6", "#8a7dff"]))
-    pads_r = "".join(f'<rect x="{560+i*34}" y="812" width="28" height="12" rx="3" fill="{c}"/>' for i, c in enumerate([ACCENT, "#ffb02e", "#2ec4b6", "#8a7dff"]))
-    knobs = "".join(f'<ellipse cx="{x}" cy="{y}" rx="9" ry="5" fill="#d9d9de" stroke="#111" stroke-width="1.5"/>' for x in (410, 440, 470) for y in (726, 744))
+    # Draw the panel in the operator's coordinates, then turn it toward the avatar
+    # and foreshorten it. The separate rear fascia faces the audience.
+    eq = "".join(
+        f'<circle cx="{x}" cy="{y}" r="8" fill="#1b1c20" stroke="#73747a" stroke-width="2"/><path d="M{x} {y-7} v5" stroke="#ecebe6" stroke-width="2"/>'
+        for x in (290, 350) for y in (48, 78, 108, 138, 168)
+    )
     return f"""
   <g class="controller">
-    <ellipse cx="440" cy="960" rx="360" ry="30" fill="#000" opacity=".25" filter="url(#blur8)"/>
-    <!-- top plate in perspective, then the front edge -->
-    <path d="M152 708 L728 708 L778 834 L102 834 Z" fill="url(#deckTop)" stroke="#0c0c0e" stroke-width="3" stroke-linejoin="round"/>
-    <path d="M102 834 L778 834 L778 1000 L102 1000 Z" fill="url(#deckFront)" stroke="#0c0c0e" stroke-width="3"/>
-    <path d="M110 840 L770 840" stroke="#4a4a52" stroke-width="2" opacity=".6"/>
-    <circle cx="140" cy="880" r="5" fill="{ACCENT}"/><circle cx="740" cy="880" r="5" fill="{ACCENT}"/>
-    {jog(262, 762)}
-    {jog(618, 762)}
-    <!-- mixer -->
-    <rect x="388" y="716" width="104" height="112" rx="8" fill="#1b1b1f" stroke="#0a0a0c" stroke-width="2"/>
-    {knobs}
-    <rect x="408" y="760" width="6" height="40" rx="3" fill="#0a0a0c"/><rect x="401" y="772" width="20" height="10" rx="2" fill="#e8e8ec"/>
-    <rect x="466" y="760" width="6" height="40" rx="3" fill="#0a0a0c"/><rect x="459" y="782" width="20" height="10" rx="2" fill="#e8e8ec"/>
-    <rect x="404" y="812" width="72" height="5" rx="2.5" fill="#0a0a0c"/><rect x="432" y="806" width="16" height="16" rx="3" fill="{ACCENT}"/>
-    <rect x="428" y="758" width="24" height="44" rx="3" fill="#0a0a0c"/>
-    <rect x="432" y="782" width="6" height="16" fill="#2ec4b6"/><rect x="442" y="774" width="6" height="24" fill="#ffb02e"/>
-    {pads_l}{pads_r}
+    <ellipse cx="440" cy="884" rx="328" ry="13" fill="#000" opacity=".23" filter="url(#blur8)"/>
+    <path d="M140 691 Q142 685 150 685 H730 Q738 685 740 691 L779 838 Q781 846 772 848 H108 Q99 847 101 838 Z"
+          fill="url(#deckTop)" stroke="#141418" stroke-width="4"/>
+    <g transform="translate(760 846) scale(-1 -.54)">
+      {flx4_deck(140)}{flx4_deck(500)}
+      <path d="M246 24 V285 M391 24 V285" stroke="#6f6d70" stroke-width="1.5"/>
+      {eq}
+      <path d="M290 192 v55 M350 192 v55" stroke="#101115" stroke-width="6"/>
+      <path d="M281 209 h18 M341 221 h18" stroke="#cac9c5" stroke-width="6"/>
+      <rect x="278" y="266" width="84" height="7" rx="3" fill="#101115"/>
+      <rect x="314" y="260" width="11" height="19" rx="2" fill="#dad8d2"/>
+      <path d="M316 178 v-39 M324 178 v-49" stroke="#9dd077" stroke-width="4" stroke-dasharray="6 3"/>
+      <circle cx="320" cy="41" r="11" fill="#16171b" stroke="#99999c" stroke-width="2"/>
+    </g>
+    <path d="M101 844 Q107 849 117 849 H764 Q774 849 779 844 L775 869 Q774 877 764 877 H117 Q107 877 106 869 Z"
+          fill="url(#deckFront)" stroke="#131316" stroke-width="3"/>
+    <g fill="#e0ded9" font-family="Arial, sans-serif">
+      <text x="128" y="869" font-size="17" font-style="italic" font-weight="bold">Pioneer DJ</text>
+      <text x="747" y="868" text-anchor="end" font-size="12" letter-spacing="1">DDJ-FLX4</text>
+    </g>
+    <g stroke="#77777b" stroke-width="2" fill="#111216">
+      <rect x="368" y="857" width="18" height="7" rx="3"/><rect x="395" y="857" width="18" height="7" rx="3"/>
+      <circle cx="479" cy="861" r="5" stroke="#dfdeda"/><circle cx="495" cy="861" r="5" stroke="#c1584a"/>
+      <circle cx="552" cy="861" r="6"/>
+    </g>
   </g>"""
 
 
@@ -355,7 +383,7 @@ def speaker():
     <circle cx="876" cy="620" r="112" fill="none" stroke="{ACCENT}" stroke-width="2" opacity=".3"/>
     <circle cx="876" cy="620" r="78" fill="#0b0b0d"/><circle cx="876" cy="620" r="68" fill="url(#cone)"/>
     <circle cx="876" cy="620" r="40" fill="none" stroke="#3a3a40" stroke-width="2"/>
-    <circle cx="876" cy="620" r="20" fill="#222226"/><circle cx="870" cy="613" r="7" fill="#fff" opacity=".22"/>
+    <circle cx="876" cy="620" r="20" fill="#222226"/><circle cx="870" cy="613" r="7" fill="#fff" opacity=".18" filter="url(#blur3)"/>
     <circle cx="876" cy="820" r="70" fill="#0b0b0d"/><circle cx="876" cy="820" r="60" fill="url(#cone)"/>
     <circle cx="876" cy="820" r="18" fill="#222226"/><circle cx="871" cy="814" r="6" fill="#fff" opacity=".2"/>
     <circle cx="876" cy="930" r="6" fill="{ACCENT}"/>

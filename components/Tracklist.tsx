@@ -9,7 +9,7 @@ import Cover from "./Cover";
 export default function Tracklist() {
   const root = useRef<HTMLElement>(null);
   const preview = useRef<HTMLDivElement>(null);
-  const [open, setOpen] = useState<string | null>(null);
+  const [open, setOpen] = useState<string | null>(tracks[0]?.id ?? null);
   const [hovered, setHovered] = useState<Track | null>(null);
 
   useGSAP(
@@ -26,7 +26,7 @@ export default function Tracklist() {
           ease: "power3.out",
           scrollTrigger: { trigger: ".tracks-head", start: "top 85%" },
         });
-        gsap.utils.toArray<HTMLElement>(".track-row").forEach((row) => {
+        gsap.utils.toArray<HTMLElement>(".track-row > button").forEach((row) => {
           gsap.fromTo(
             row,
             { scale: 0.9, opacity: 0.15 },
@@ -92,7 +92,7 @@ export default function Tracklist() {
         </ol>
       </div>
 
-      <div ref={preview} aria-hidden className="pointer-events-none fixed left-0 top-0 z-40 hidden [@media(hover:hover)]:block">
+      <div ref={preview} aria-hidden className="pointer-events-none fixed left-0 top-0 z-40 hidden [@media(hover:hover)_and_(prefers-reduced-motion:no-preference)]:block">
         <div className="invisible relative ml-8 -mt-[110px] h-[220px] w-[180px] overflow-hidden rounded-lg opacity-0 shadow-[0_20px_50px_-20px_var(--color-shadow)]">
           {hovered && <TrackPreview track={hovered} />}
         </div>
@@ -116,10 +116,10 @@ function TrackPreview({ track }: { track: Track }) {
   );
 }
 
-function PlayIcon({ open }: { open: boolean }) {
+function ExpandIcon({ open }: { open: boolean }) {
   return (
     <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" aria-hidden>
-      {open ? <rect x="3" y="3" width="10" height="10" rx="1" fill="currentColor" /> : <path d="M4.5 2.5v11l9-5.5z" fill="currentColor" />}
+      {open ? <rect x="3" y="7" width="10" height="2" rx="1" fill="currentColor" /> : <path d="M3 8h10M8 3v10" stroke="currentColor" strokeWidth="2" />}
     </svg>
   );
 }
@@ -162,7 +162,7 @@ function TrackRow({
         }}
         onPointerEnter={(e) => e.pointerType === "mouse" && !open && onHover(true)}
         onPointerLeave={() => onHover(false)}
-        data-cursor={open ? "close" : "play"}
+        data-cursor={open ? "close" : "open"}
         className="group grid w-full grid-cols-[2.75rem_minmax(0,1fr)_2.75rem] items-center gap-3 py-6 text-center md:grid-cols-[4rem_minmax(0,1fr)_4rem] md:py-9"
       >
         <span className="justify-self-start font-mono text-sm tabular-nums text-mute">{track.number}</span>
@@ -176,19 +176,17 @@ function TrackRow({
             open ? "border-ink bg-ink text-paper" : "border-ink/40 group-hover:border-ink group-hover:bg-ink group-hover:text-paper"
           }`}
         >
-          <PlayIcon open={open} />
+          <ExpandIcon open={open} />
         </span>
       </button>
 
-      {open && (
-        <div id={panelId} ref={panel} className="pb-12">
-          <div className={`grid gap-x-6 gap-y-10 ${track.id === "posters" ? "grid-cols-[repeat(auto-fit,minmax(min(100%,240px),1fr))]" : "grid-cols-[repeat(auto-fit,minmax(min(100%,340px),1fr))]"}`}>
+      <div hidden={!open} id={panelId} ref={panel} className="pb-12">
+          <div className={`mx-auto grid gap-x-6 gap-y-10 ${track.projects.length === 1 ? "max-w-xl" : ""} ${track.id === "posters" ? "grid-cols-[repeat(auto-fit,minmax(min(100%,240px),1fr))]" : "grid-cols-[repeat(auto-fit,minmax(min(100%,340px),1fr))]"}`}>
             {track.projects.map((p) => (
               <ProjectCard key={p.title} project={p} poster={track.id === "posters"} />
             ))}
           </div>
         </div>
-      )}
     </li>
   );
 }
@@ -222,7 +220,7 @@ function ProjectCard({ project, poster }: { project: Project; poster: boolean })
   // posters tilt in 3D under the pointer
   useGSAP(
     () => {
-      if (!poster) return;
+      if (!poster || !card.current) return;
       gsap.matchMedia().add(`${MQ.motion} and ${MQ.finePointer}`, () => {
         const el = card.current!;
         const rx = gsap.quickTo(el, "rotationX", { duration: 0.5, ease: "power3" });
@@ -259,21 +257,23 @@ function ProjectCard({ project, poster }: { project: Project; poster: boolean })
   };
 
   return (
-    <article className="text-center" style={poster ? { perspective: 800 } : undefined}>
-      <div
-        ref={card}
-        className={`relative overflow-hidden rounded-lg bg-line ${poster ? "aspect-[4/5]" : "aspect-[16/10]"}`}
-        data-cursor={project.link ? "visit" : undefined}
-      >
-        {project.link ? (
-          <a href={project.link} target="_blank" rel="noreferrer" className="absolute inset-0" aria-label={`visit ${project.title}`}>
+    <article className={project.cover ? "text-center" : "rounded-lg border border-ink/15 px-6 py-6 text-center"} style={poster ? { perspective: 800 } : undefined}>
+      {project.cover && (
+        <div
+          ref={card}
+          className={`relative overflow-hidden rounded-lg bg-line ${poster ? "aspect-[4/5]" : "aspect-[16/10]"}`}
+          data-cursor={project.link ? "visit" : undefined}
+        >
+          {project.link ? (
+            <a href={project.link} className="absolute inset-0" aria-label={`View ${project.title} on GitHub`}>
+              <Cover project={project} />
+            </a>
+          ) : (
             <Cover project={project} />
-          </a>
-        ) : (
-          <Cover project={project} />
-        )}
-      </div>
-      <h3 className="mt-4 text-lg font-medium leading-tight">{project.title}</h3>
+          )}
+        </div>
+      )}
+      <h3 className="mt-4 text-lg font-medium leading-tight">{project.link ? <a href={project.link} aria-label={`View ${project.title} on GitHub`} className="underline underline-offset-4">{project.title} ↗</a> : project.title}</h3>
       <p className="label mt-1">
         {project.year}, {project.tags.join(", ")}
       </p>
@@ -283,7 +283,7 @@ function ProjectCard({ project, poster }: { project: Project; poster: boolean })
         type="button"
         onClick={toggleLike}
         aria-pressed={liked}
-        aria-label={liked ? "unlike" : "like"}
+        aria-label={`Like ${project.title}`}
         data-cursor={liked ? "liked" : "like"}
         className={`mt-3 inline-grid h-10 w-10 place-items-center rounded-full transition-colors ${liked ? "text-accent" : "text-ink/40 hover:text-ink"}`}
       >

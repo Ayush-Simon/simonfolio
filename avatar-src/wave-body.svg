@@ -70,6 +70,10 @@
     <path d="M368 586 C346 590 322 598 308 606 L344 652 C358 641 376 632 394 642 Z" fill="url(#collarGrad)" stroke="#b5ae9f" stroke-width="2.5" stroke-linejoin="round"/>
     <path d="M 432 586 C 454 590 478 598 492 606 L 456 652 C 442 641 424 632 406 642 Z" fill="url(#collarGrad)" stroke="#b5ae9f" stroke-width="2.5" stroke-linejoin="round"/>
     <path d="M400 656 L400 730" stroke="#b2ab9b" stroke-width="2.5"/>
+    <!-- chest pocket with a stitched waveform -->
+    <path d="M462 687 Q486 691 512 687 L509 729 Q487 745 464 730 Z" fill="#c6beac" stroke="#9c9586" stroke-width="2"/>
+    <path d="M467 693 Q486 696 507 692" fill="none" stroke="#f2ecde" stroke-width="2"/>
+    <path d="M472 714 H478 L482 707 L487 720 L492 705 L496 713 H502" fill="none" stroke="#a6442f" stroke-width="3.5" stroke-linejoin="round"/>
     <!-- left arm at the side: sleeve, white cuff, forearm -->
     <path d="M252 702 Q250 780 246 860" fill="none" stroke="#9c9586" stroke-width="2.5" opacity=".7"/>
     <path d="M181 770 Q216 760 252 772 L250 794 Q214 782 181 792 Z" fill="url(#collarGrad)" stroke="#b5ae9f" stroke-width="2"/>
@@ -87,8 +91,8 @@
           fill="url(#skinFace)" stroke="#7a4528" stroke-width="3"/>
     <!-- soft light on the forehead and cheeks (the 3D bit) -->
     <ellipse cx="372" cy="292" rx="60" ry="30" fill="#fff" opacity=".12" filter="url(#blur8)"/>
-    <ellipse cx="322" cy="398" rx="20" ry="11" fill="#e2765a" opacity=".22"/>
-    <ellipse cx="478" cy="398" rx="20" ry="11" fill="#e2765a" opacity=".22"/>
+    <ellipse cx="322" cy="398" rx="20" ry="11" fill="#e2765a" opacity=".18" filter="url(#blur3)"/>
+    <ellipse cx="478" cy="398" rx="20" ry="11" fill="#e2765a" opacity=".18" filter="url(#blur3)"/>
 
     <!-- brows -->
     <g>
@@ -139,9 +143,9 @@
     </g>
 
     <!-- smile -->
-    <path d="M364 458 Q400 490 436 458 Q400 467 364 458 Z" fill="#5c1f1a"/>
-    <path d="M369 460 Q400 469 431 460 L428 467 Q400 476 372 467 Z" fill="#fffdf8"/>
-    <path d="M378 482 Q400 491 422 482" fill="none" stroke="#c3735c" stroke-width="3" stroke-linecap="round" opacity=".85"/>
+    <path d="M359 452 Q395 468 439 448 C427 481 388 494 359 452 Z" fill="#5c1f1a"/>
+    <path d="M364 455 Q397 467 434 452 Q424 465 402 468 Q380 469 364 455 Z" fill="#fffdf8"/>
+    <path d="M382 482 Q399 487 416 480" fill="none" stroke="#c3735c" stroke-width="3" stroke-linecap="round" opacity=".85"/>
 
     <!-- hair: thick, swept up and back, short at the sides -->
     <path d="M272 348 C263 302 263 254 286 218 C298 198 314 186 332 178 C342 162 364 151 388 153

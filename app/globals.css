@@ -479,3 +479,22 @@ html.has-cursor * {
     transition-duration: 0.01ms !important;
   }
 }
+
+html {
+  scroll-padding-top: 4rem;
+}
+
+.skip-link {
+  position: fixed;
+  top: .5rem;
+  left: .5rem;
+  z-index: 100;
+  transform: translateY(-160%);
+  padding: .65rem 1rem;
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}

@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import djPortrait from "@/public/avatar/dj.webp";
 import { useEffect, useRef, useState } from "react";
 import { gsap, useGSAP, ScrollTrigger, MQ } from "@/lib/gsap";
 import { site } from "@/content/site";
@@ -75,7 +76,7 @@ export default function DJSection() {
               {/* paper arch so the dark hair and tee read against the ink panel */}
               <div className="absolute inset-x-[6%] bottom-0 top-[4%] rounded-t-full bg-chalk" />
               <div className="dj-avatar-inner relative aspect-square">
-                <Image src="/avatar/dj.webp" alt="cartoon me in headphones on a two-deck controller, a speaker banging beside me" fill sizes="(min-width: 768px) 560px, 90vw" className="object-contain" />
+                <Image src={djPortrait} alt="Illustration of Ayush mixing on a Pioneer DJ DDJ-FLX4, with both hands on the jog wheels" fill sizes="(min-width: 768px) 560px, 90vw" className="object-contain" />
               </div>
             </div>
           </div>
@@ -86,7 +87,7 @@ export default function DJSection() {
                 {l}
               </p>
             ))}
-            <p className="dj-reveal mt-8 text-base text-chalk/60">{vinylHint}</p>
+            <p className="dj-reveal motion-reduce:hidden mt-8 text-base text-chalk/60">{vinylHint}</p>
             <div className="dj-reveal mt-10">
               <MixEmbed url={mixEmbedUrl} />
             </div>
@@ -136,16 +137,7 @@ function MixEmbed({ url }: { url: string }) {
     return () => io.disconnect();
   }, [src]);
 
-  if (!src) {
-    // Nothing to show visitors until a real (allowed) mix is added.
-    if (process.env.NODE_ENV === "production") return null;
-    return (
-      <p className="rounded-xl border border-dashed border-chalk/30 p-5 text-sm text-chalk/60">
-        {url ? "TODO (only visible in dev): that mix URL isn't a SoundCloud or Mixcloud player link, so it's blocked. " : "TODO (only visible in dev): "}
-        paste a SoundCloud or Mixcloud embed URL into <code className="font-mono">site.bside.mixEmbedUrl</code> in content/site.ts
-      </p>
-    );
-  }
+  if (!src) return null;
 
   return (
     <div ref={box} className="overflow-hidden rounded-xl bg-chalk/5">

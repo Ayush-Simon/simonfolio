@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { gsap, useGSAP, SplitText, ScrollTrigger, MQ } from "@/lib/gsap";
+import { gsap, useGSAP, ScrollTrigger, MQ } from "@/lib/gsap";
 import { site } from "@/content/site";
 import WavingAvatar, { wave } from "./WavingAvatar";
 
@@ -15,25 +15,6 @@ export default function Contact() {
   useGSAP(
     () => {
       gsap.matchMedia().add(MQ.motion, () => {
-        let split: SplitText | undefined;
-        document.fonts.ready.then(() => {
-          split = SplitText.create(".contact-heading", { type: "lines", mask: "lines" });
-          gsap.from(split.lines, {
-            yPercent: 110,
-            stagger: 0.08,
-            duration: 1,
-            ease: "expo.out",
-            scrollTrigger: { trigger: ".contact-heading", start: "top 80%" },
-          });
-        });
-        gsap.from(".contact-fade", {
-          y: 30,
-          autoAlpha: 0,
-          stagger: 0.08,
-          duration: 0.8,
-          ease: "power3.out",
-          scrollTrigger: { trigger: ".contact-fade", start: "top 90%" },
-        });
         // wave goodbye every time you arrive at the end
         ScrollTrigger.create({
           trigger: avatar.current,
@@ -41,7 +22,6 @@ export default function Contact() {
           onEnter: () => wave(gsap, avatar.current, 3),
           onEnterBack: () => wave(gsap, avatar.current, 2),
         });
-        return () => split?.revert();
       });
     },
     { scope: root }
@@ -72,20 +52,22 @@ export default function Contact() {
           <WavingAvatar ref={avatar} sizes="260px" />
         </div>
 
-        <h2 className="contact-heading mt-6 max-w-5xl font-display text-huge leading-[0.88] tracking-[-0.02em]">{c.heading}</h2>
-        <p className="contact-fade mt-6 max-w-md text-lg text-ink/70">{c.sub}</p>
+        <div className="mt-6 grid w-full justify-items-center gap-5">
+          <h2 className="max-w-full font-display text-huge leading-none tracking-[-0.02em]">{c.heading}</h2>
+          <p className="max-w-md text-balance text-lg text-ink/70">{c.sub}</p>
+        </div>
 
-        <button type="button" onClick={copy} data-cursor={copiedOnce ? "copied" : "copy"} className="contact-fade btn mt-10 max-w-full text-[clamp(1.05rem,2.6vw,1.6rem)]">
-          <span className="truncate">{c.email}</span>
-        </button>
-        <p className="contact-fade label mt-3">
-          {c.copyHint}{" "}
-          <a href={`mailto:${c.email}`} className="text-ink underline decoration-ink/30 underline-offset-4 hover:decoration-ink">
-            {c.mailApp}
-          </a>
-        </p>
+        <div className="mt-8 grid w-full max-w-sm min-w-0 gap-4">
+          <p className="text-lg font-medium [overflow-wrap:anywhere]">{c.email}</p>
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <a href={`mailto:${c.email}`} className="btn">{c.mailApp}</a>
+            <button type="button" onClick={copy} data-cursor={copiedOnce ? "copied" : "copy"} className="inline-flex min-h-12 items-center justify-center rounded-full border border-ink/40 px-4 py-3 hover:border-ink">
+              {c.copyLabel}
+            </button>
+          </div>
+        </div>
 
-        <ul className="contact-fade mt-12 flex flex-wrap justify-center gap-x-8 gap-y-3">
+        <ul className="mt-8 flex flex-wrap justify-center gap-x-8 gap-y-3">
           {c.socials.map((s) => (
             <li key={s.label}>
               <a href={s.href} target="_blank" rel="noreferrer" className="text-lg underline decoration-ink/20 underline-offset-4 hover:decoration-ink">

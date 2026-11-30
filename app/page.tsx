@@ -1,4 +1,3 @@
-import Preloader from "@/components/Preloader";
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import StoryScroll from "@/components/StoryScroll";
@@ -10,9 +9,9 @@ import Contact from "@/components/Contact";
 export default function Home() {
   return (
     <>
-      <Preloader />
+      <a className="skip-link" href="#main">Skip to content</a>
       <Header />
-      <main>
+      <main id="main" tabIndex={-1}>
         <Hero />
         <StoryScroll />
         <Tracklist />

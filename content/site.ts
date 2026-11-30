@@ -4,13 +4,13 @@
 export const site = {
   name: "simonfolio",
   owner: "Ayush Simon Barwa",
-  title: "simonfolio — designs things, builds them, djs sometimes",
+  title: "Ayush Simon Barwa — frontend developer & designer",
   description:
     "college student. freelance frontend websites, posters, brand identity and a bit of system design. djs for fun.",
 
   nav: [
-    { label: "tracks", href: "#tracks" },
-    { label: "b-side", href: "#b-side" },
+    { label: "work", href: "#tracks" },
+    { label: "music", href: "#b-side" },
     { label: "contact", href: "#contact" },
   ],
 
@@ -28,9 +28,9 @@ export const site = {
 
   hero: {
     hello: "hey, i'm",
-    line: "i design things for the web, then build them. sometimes i dj.",
-    action: { label: "say hi", href: "#contact" },
-    secondary: { label: "see the tracklist", href: "#tracks" },
+    line: "I design and build websites. Behind the decks, I mix the music.",
+    action: { label: "explore my work", href: "#tracks" },
+    secondary: { label: "how I work", href: "#process" },
   },
 
   story: {
@@ -39,8 +39,8 @@ export const site = {
   },
 
   tracks: {
-    heading: "tracklist",
-    hint: "the set so far. tap a track to open it.",
+    heading: "selected work",
+    hint: "the tracklist behind this portfolio.",
   },
 
   bside: {
@@ -74,19 +74,15 @@ export const site = {
   },
 
   contact: {
-    heading: "if this vibed, let's talk.",
-    sub: "freelance websites, posters, brand stuff. or just say hi.",
-    email: "TODO@example.com", // TODO: your real email
+    heading: "let’s make something.",
+    sub: "Have a website or design project in mind? Tell me about it.",
+    email: "simonbarwa48@gmail.com",
     copied: "copied. talk soon.",
     socials: [
-      // TODO: real profile links
-      { label: "instagram", href: "#TODO" },
-      { label: "github", href: "#TODO" },
-      { label: "linkedin", href: "#TODO" },
-      { label: "soundcloud", href: "#TODO" },
+      { label: "portfolio source on GitHub", href: "https://github.com/Ayush-Simon/simonfolio" },
     ],
     footer: "thanks for listening.",
-    copyHint: "tap to copy it, or",
-    mailApp: "open your mail app",
+    copyLabel: "copy email",
+    mailApp: "send an email",
   },
 } as const;

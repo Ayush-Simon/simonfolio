@@ -27,7 +27,7 @@ export default function Pillars() {
   const toys = [<SpacingToy key="s" />, <SwatchToy key="c" />, <TapToy key="t" />];
 
   return (
-    <section ref={root} className="py-24 md:py-40">
+    <section id="process" ref={root} className="py-24 md:py-40">
       <div className="wrap text-center">
         <h2 className="mb-12 font-display text-story leading-none md:mb-20">{heading}</h2>
         <div className="pillars-grid grid gap-x-6 gap-y-14 md:grid-cols-3">

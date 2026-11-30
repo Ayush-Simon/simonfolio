@@ -1,6 +1,8 @@
 "use client";
 
 import Image from "next/image";
+import waveBody from "@/public/avatar/wave-body.webp";
+import waveArm from "@/public/avatar/wave-arm.webp";
 import { forwardRef } from "react";
 
 /**
@@ -14,7 +16,7 @@ const WavingAvatar = forwardRef<HTMLDivElement, { priority?: boolean; className?
         {/* moonlight behind the avatar at night (transparent by day) */}
         <div aria-hidden className="sky-halo absolute -inset-[6%] rounded-full" />
         <Image
-          src="/avatar/wave-arm.webp"
+          src={waveArm}
           alt=""
           fill
           sizes={sizes}
@@ -23,7 +25,7 @@ const WavingAvatar = forwardRef<HTMLDivElement, { priority?: boolean; className?
           draggable={false}
         />
         <Image
-          src="/avatar/wave-body.webp"
+          src={waveBody}
           alt="cartoon me, waving hello"
           fill
           sizes={sizes}
