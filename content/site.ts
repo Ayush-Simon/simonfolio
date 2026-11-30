@@ -79,7 +79,7 @@ export const site = {
     email: "simonbarwa48@gmail.com",
     copied: "copied. talk soon.",
     socials: [
-      { label: "portfolio source on GitHub", href: "https://github.com/Ayush-Simon/simonfolio" },
+      { label: "GitHub profile", href: "https://github.com/Ayush-Simon" },
     ],
     footer: "thanks for listening.",
     copyLabel: "copy email",
