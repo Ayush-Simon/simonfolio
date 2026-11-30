@@ -31,19 +31,11 @@ const securityHeaders = [
   { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains" },
 ];
 
-const staticExport = process.env.CF_PAGES === "1";
-
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   turbopack: { root: __dirname },
-  ...(staticExport
-    ? { output: "export", images: { unoptimized: true } }
-    : {
-        images: { formats: ["image/avif", "image/webp"] },
-        async headers() {
-          return [{ source: "/:path*", headers: securityHeaders }];
-        },
-      }),
+  output: "export",
+  images: { unoptimized: true },
 };
 
 export default nextConfig;

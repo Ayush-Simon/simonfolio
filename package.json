@@ -8,7 +8,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "build:cloudflare": "CF_PAGES=1 next build --webpack",
+    "build:cloudflare": "next build --webpack",
     "deploy:cloudflare": "npx wrangler deploy",
     "start": "next start"
   },
