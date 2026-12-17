@@ -42,8 +42,13 @@
 }
 
 html {
-  background: var(--color-paper);
-  color: var(--color-ink);
+  --studio-base: #191817;
+  --studio-text: #f0e9dd;
+  --studio-secondary: #c4bcb1;
+  --studio-copper: #e9ac8d;
+  --studio-rule: #f7ddbb33;
+  background: var(--studio-base);
+  color: var(--studio-text);
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
   scrollbar-color: var(--color-ink) var(--color-paper);
@@ -51,7 +56,7 @@ html {
 }
 
 body {
-  /* the sky (components/Sky.tsx) shows through */
+  isolation: isolate;
   background: transparent;
   font-family: var(--font-sans);
   overflow-x: clip;
@@ -498,3 +503,45 @@ html {
 .skip-link:focus {
   transform: translateY(0);
 }
+
+.unboxing-slot { width: 100%; aspect-ratio: 16/9; align-self: center; }
+.unboxing-player video { display: block; width: 100%; aspect-ratio: 16/9; }
+.unboxing-player.is-floating {
+  position: fixed; right: 1rem; bottom: max(1rem, env(safe-area-inset-bottom)); z-index: 55;
+  width: min(21rem, calc(100% - 2rem)); background: #161524;
+  border-radius: .8rem; box-shadow: 0 .6rem 2rem #14122566;
+}
+.is-floating video { border-radius: inherit; }
+.unboxing-dismiss {
+  position: absolute; top: .25rem; right: .25rem; border-radius: 50%;
+  width: 2rem; height: 2rem; background: #191629; color: white; cursor: pointer;
+}
+:is(.desk, .editing-site) :is(a, button, summary):active {
+  transition-duration: 0s;
+  filter: brightness(.85); scale: .97;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.desk, .editing-site) :is(a, button, summary):active { scale: none; }
+}
+
+/* One viewport-sized surface spans every route and scroll scene. */
+.ambient-field {
+  position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none;
+  background: radial-gradient(ellipse at 82% 34%, #39302c 0, transparent 58%),
+              radial-gradient(ellipse at 8% 86%, #282724 0, transparent 48%), var(--studio-base);
+}
+.ambient-field::before {
+  content: ""; position: absolute; inset: -15%; pointer-events: none;
+  background: radial-gradient(ellipse at 24% 52%, #ab69472b, transparent 44%),
+              radial-gradient(ellipse at 78% 24%, #717c7a26, transparent 40%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ambient-field::before { animation: ambient-light 15s ease-in-out -4s infinite alternate; }
+
+}
+@keyframes ambient-light {
+  from { transform: translate3d(-7%,-3%,0); opacity: .55; }
+  to { transform: translate3d(8%,5%,0); opacity: 1; }
+}
+[data-site-cursor] { --color-ink: var(--studio-text); --color-paper: var(--studio-base); }

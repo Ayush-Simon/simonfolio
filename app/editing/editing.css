@@ -1,0 +1,138 @@
+.edit-guide { max-width:850px; padding-block:60px 90px; }.edit-guide h1 { font-family:var(--font-display); font-size:clamp(3rem,6vw,5rem); line-height:1.05; margin-block:20px 28px; }.edit-guide h2 { font-size:2.7rem; margin-bottom:24px; }.edit-guide h3 { font-size:1.3rem; margin-bottom:12px; }.edit-guide section { padding-block:44px; border-bottom:1px solid var(--edit-line); scroll-margin-top:24px; }.edit-guide p { margin-block:14px; }.edit-guide ul,.edit-guide ol { padding-left:24px; list-style:revert; }.edit-guide li { margin-block:12px; }.edit-guide a { text-decoration:underline; color:var(--edit-accent); }.edit-guide nav { margin-top:32px; display:flex; flex-wrap:wrap; gap:12px 24px; }.edit-guide details { padding:22px 0; border-top:1px solid var(--edit-line); }.edit-guide summary { cursor:pointer; font-size:1.2rem; }.edit-guide blockquote { border-left:3px solid var(--edit-accent); padding:8px 24px; margin-block:24px; color:var(--edit-muted); }.edit-guide code { overflow-wrap:anywhere; font-size:.9em; }
+
+.editing-site {
+  --edit-bg: #f5f3ee;
+  --edit-ink: #20221f;
+  --edit-muted: #50564e;
+  --edit-line: #c6cabc;
+  --edit-accent: #724017;
+  --edit-night: #191d1a;
+  --edit-light: #fcfaff;
+  --edit-lilac: #dce0d2;
+  --edit-coral: #ffc28e;
+  --edit-blue: #d6e4db;
+  --edit-shadow: #24225a26;
+  background: var(--edit-bg);
+  color: var(--edit-ink);
+  min-height: 100vh;
+  position: relative;
+  line-height: 1.55;
+}
+.editing-site a { text-underline-offset: .23em; }
+.editing-site :where(a, summary, video):focus-visible { outline: 3px solid currentColor; outline-offset: 5px; }
+.edit-wrap { width: min(1180px, calc(100% - 3rem)); margin-inline: auto; }
+.edit-nav, .edit-footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .75rem 1.5rem; padding-block: 1.15rem; }
+.edit-nav { align-items: center; }
+.edit-wordmark { font-weight: 750; }
+.edit-nav a:last-child, .edit-footer a, .edit-project a, .edit-feature a { text-decoration: underline; }
+.edit-footer { border-top: 1px solid var(--edit-line); padding-bottom: 2rem; }
+
+.edit-hero {
+  position: relative;
+  display: grid;
+  align-items: center;
+  min-height: min(730px, 85svh);
+  padding-block: 4.5rem;
+  color: var(--edit-light);
+  background: linear-gradient(90deg, #191d1af2, #20221f76 68%, #191d1a3d), var(--edit-night) url("/editing/work/macbook-unboxing.jpg") center / cover;
+}
+.edit-hero h1, .edit-section h2, .edit-about h2, .edit-contact h2, .edit-guide h1, .edit-guide h2 {
+  font-family: var(--font-sans);
+  font-weight: 780;
+  letter-spacing: -.065em;
+  line-height: .98;
+}
+.edit-hero h1 { font-size: clamp(3.6rem, 10vw, 9rem); margin-block: .8rem 1.4rem; }
+.edit-hero h1 em { font-family: var(--font-display); font-weight: 400; color: var(--edit-lilac); }
+.edit-hero-inner > p:not(.edit-pill) { max-width: 29rem; font-size: 1.18rem; margin-bottom: 1.5rem; }
+.edit-pill { display: inline-block; border: 1px solid var(--edit-lilac); border-radius: 2rem; padding: .35rem .9rem; font-size: .9rem; }
+.edit-frame-note { position: absolute; inset: auto 0 1rem; font-size: .8rem; }
+.edit-button { display: inline-flex; min-height: 3rem; align-items: center; border-radius: 2rem; padding: .65rem 1.3rem; font-weight: 700; background: var(--edit-coral); color: var(--edit-ink); }
+.edit-button:hover { background: var(--edit-lilac); }
+
+.edit-section, .edit-about, .edit-contact { padding-block: clamp(3.5rem, 9vw, 8rem); }
+.edit-label { font-size: .875rem; font-weight: 650; }
+.edit-section h2, .edit-about h2, .edit-contact h2 { font-size: clamp(2.8rem, 7vw, 6.25rem); margin-block: .5rem 1.8rem; }
+.edit-feature { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); background: var(--edit-night); color: var(--edit-light); border-radius: 1.6rem; overflow: clip; }
+.edit-feature video { align-self: center; }
+.editing-site video { display: block; width: 100%; background: var(--edit-night); aspect-ratio: 16 / 9; }
+.edit-feature-copy, .edit-project-copy { padding: clamp(1.25rem, 3vw, 2.5rem); }
+.edit-feature h3, .edit-slate h3, .edit-notes h3 { font-weight: 720; letter-spacing: -.045em; line-height: 1.05; }
+.edit-feature h3 { font-size: clamp(2rem, 4vw, 3.5rem); margin-block: .5rem .8rem; }
+.edit-feature a, .edit-project a { display: inline-block; margin-top: 1rem; }
+.edit-projects, .edit-notes { margin-top: 1.25rem; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.edit-project, .edit-notes article { background: var(--edit-light); border-radius: 1.25rem; overflow: clip; }
+.edit-slate { min-height: 12rem; display: flex; flex-direction: column; justify-content: space-between; padding: 1.25rem; }
+.edit-slate h3 { font-size: clamp(1.75rem, 3.6vw, 3rem); }
+.slate-0 { background: var(--edit-blue); }
+.slate-1 { background: var(--edit-lilac); }
+.slate-2 { background: var(--edit-coral); }
+.edit-project-copy { padding: 1.25rem; }
+.edit-project-copy > * + * { margin-top: .55rem; }
+.edit-about {
+  background-color: var(--edit-lilac);
+  background-image: linear-gradient(var(--edit-shadow) 1px, transparent 1px), linear-gradient(90deg, var(--edit-shadow) 1px, transparent 1px);
+  background-size: 52px 52px;
+}
+.edit-about-inner, .edit-faq { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem; align-items: center; }
+.edit-about-inner > p { padding: 1.5rem; background: var(--edit-light); border-radius: 1rem; font-size: 1.25rem; box-shadow: 8px 8px var(--edit-shadow); }
+.edit-notes article { padding: 1.6rem; border-top: .45rem solid var(--edit-lilac); box-shadow: 6px 6px var(--edit-shadow); }
+.edit-notes article:nth-child(2) { border-color: var(--edit-coral); }
+.edit-notes article:nth-child(3) { border-color: var(--edit-blue); }
+.edit-notes h3 { font-size: 1.65rem; margin-bottom: .6rem; }
+.edit-faq { border-top: 1px solid var(--edit-line); }
+.edit-faq details { border-bottom: 1px solid var(--edit-line); }
+.edit-faq summary { cursor: pointer; padding: 1rem 0; font-weight: 680; }
+.edit-faq details p { padding-bottom: 1rem; }
+.edit-contact { background: var(--edit-night); color: var(--edit-light); }
+.edit-email { display: block; width: fit-content; margin-top: 1rem; overflow-wrap: anywhere; text-decoration: underline; }
+
+@media (max-width: 740px) {
+  .edit-wrap { width: calc(100% - 2rem); }
+  .edit-hero { min-height: 32rem; }
+  .edit-feature, .edit-projects, .edit-notes, .edit-about-inner, .edit-faq { grid-template-columns: minmax(0, 1fr); }
+}
+
+.edit-feature + .edit-feature { margin-top: 1.25rem; }
+
+.editing-site {
+  --edit-bg:#eee5d2; --edit-ink:#201b18; --edit-muted:#62584f; --edit-line:#c7b9a5;
+  --edit-night:#161314; --edit-light:#fff5e4; --edit-coral:#ff895e; --edit-blue:#c8cebd;
+  --edit-lilac:#ebc8ad; --edit-accent:#8b3826; --edit-shadow:#47271920;
+}
+.edit-wordmark,.edit-guide h1 { font-family: var(--font-instrument),serif; font-weight: 400; }
+.edit-wordmark { font-style: italic; font-size: 1.6rem; }
+.edit-nav { border-bottom: 1px solid var(--edit-line); }
+.edit-label,.edit-frame-note { font-family: var(--font-jetbrains),monospace; letter-spacing: .08em; text-transform: uppercase; font-size: .74rem; }
+.edit-hero { background-image: linear-gradient(90deg,#190f12ec,#23131688 66%,#22131766),url("/editing/work/macbook-unboxing.jpg"); }
+.edit-hero h1 em { color: #ffa781; font-family: var(--font-instrument),serif; }
+.edit-feature,.edit-contact { background-color:#20191c; }
+.edit-feature h3,.edit-about h2,.edit-contact h2,.edit-guide h2 { font: 400 clamp(2.7rem,6vw,6rem)/.98 var(--font-instrument),serif; }
+.edit-about { background: #dac5a8; }
+.edit-about-inner > p { background: transparent; box-shadow: none; border-left: 2px solid #ac4b32; border-radius: 0; }
+.edit-notes article { background: transparent; box-shadow: none; border-radius: 0; border-top: 2px solid var(--edit-accent); }
+.edit-contact { background-image: repeating-radial-gradient(ellipse at 95% 110%,transparent 0 6rem,#cf73572a 6.05rem 6.1rem,transparent 6.18rem 10rem); }
+.edit-button { border-radius: .45rem; }
+.edit-guide section { border-color: #bfae96; }
+
+.editing-site {
+  --edit-line: var(--studio-rule); --edit-muted: var(--studio-secondary);
+  --edit-accent: var(--studio-copper); --edit-light: var(--studio-text);
+  background: transparent; color: var(--studio-text);
+}
+.edit-hero { isolation: isolate; background: transparent; }
+.edit-hero::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(90deg,#191817ed,transparent),url("/editing/work/macbook-unboxing.jpg") center / cover;
+  mask-image: linear-gradient(transparent,#000 20% 74%,transparent);
+}
+.edit-about,.edit-contact { background: transparent; }
+.edit-feature { background: #2a2725; border: 1px solid var(--studio-rule); }
+.edit-label,.edit-frame-note { color: var(--studio-secondary); font-weight: 400; }
+.edit-hero h1,.edit-section h2 { font-weight: 550; letter-spacing: -.046em; line-height: 1.02; }
+.edit-guide h1,.edit-guide h2,.edit-feature h3,.edit-about h2,.edit-contact h2 { letter-spacing: -.025em; line-height: 1.04; }
+.edit-guide h2 { font-size: clamp(2.3rem,4vw,3.6rem); }
+.edit-guide p,.edit-guide li,.edit-section p:not(.edit-label),.edit-about-inner > p { color: var(--studio-secondary); line-height: 1.65; }
+.edit-guide section,.edit-notes article:nth-child(n),.edit-nav,.edit-footer { border-color: var(--studio-rule); }
+.edit-notes h3,.edit-guide h3 { font-weight: 600; letter-spacing: -.018em; }
+.edit-guide nav a,.edit-guide details a { color: var(--studio-copper); }

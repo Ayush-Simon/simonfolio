@@ -52,3 +52,14 @@ python3 avatar-src/build.py
 ## Deploy
 
 It's a standard Next.js app, so it deploys to [Vercel](https://vercel.com/new) as is: import the repo and keep the default settings.
+
+## Video editing portfolio
+
+- `/editing`: recruiter-facing video portfolio, using the existing name and contact email.
+- `/editing/guide`: footage sources, three independent project briefs, a four-week plan and remote application guidance.
+- `content/editing.ts`: add completed project URLs, credits and editing decisions. Empty URLs deliberately show planned briefs, not fabricated work.
+- Put local H.264 MP4s and cover images in `public/editing/work/`, or supply a YouTube/Vimeo watch URL (opens externally).
+
+The existing homepage is unchanged. Build with `npm run build`; the static site is emitted to `out/`. Preview the export with `python3 -m http.server 3000 --directory out` (the static export does not use `next start`).
+
+The MacBook unboxing plays inline on the home and editing pages. To stream it from cloud storage, upload the MP4 and set `NEXT_PUBLIC_UNBOXING_VIDEO_URL` to the direct HTTPS MP4 URL before building. Choose a stable URL that allows portfolio visitors to read the object and supports byte ranges for seeking. The local preview uses the compressed copy in `public/editing/work/`.

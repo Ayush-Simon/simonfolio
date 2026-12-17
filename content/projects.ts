@@ -1,5 +1,3 @@
-import wavingPortrait from "@/public/avatar/wave.webp";
-
 // Your work, grouped into "tracks". Add real projects here — the tracklist builds itself.
 // Optional covers live under /public. Projects without images use a text card.
 
@@ -10,7 +8,9 @@ export type Project = {
   year: number;
   tags: string[];
   cover?: string;
+  coverAlt?: string;
   link?: string;
+  decision?: string;
   story: string; // one line, in your tone
 };
 
@@ -31,24 +31,31 @@ export const tracks: Track[] = [
     projects: [
       {
         title: "Groove",
+        cover: "/desktop/groove-mix.webp",
+        coverAlt: "Groove’s Mix screen with separate current and next decks",
+        decision: "I separated the next track from the one that’s playing. The Mix screen lets you cue and preview the next song, choose its starting point on the waveform, and then bring it in with the crossfader.",
         year: 2026,
         tags: ["audio", "web app", "DJ tools"],
         link: "https://github.com/Ayush-Simon/groove",
-        story: "Load songs from your own collection, line up their waveforms and crossfade between two decks. Groove detects tempo and key to help you choose the next track.",
+        story: "I built Groove so I could mix two songs in a browser. It shows each song’s speed and key, which helps me pick what to play next.",
       },
       {
         title: "NYC Flood Watch",
+        cover: "/desktop/flood-risk.webp",
+        coverAlt: "Road flood-risk map from the NYC Flood Watch report",
         year: 2026,
         tags: ["Python", "LSTM", "geospatial data"],
         link: "https://github.com/Ayush-Simon/Flood-Prediction",
-        story: "How far ahead can rainfall warn us about street flooding? This final-year project compares forecasts against water depths at 27 New York City sensors and lets you replay past storms on a map.",
+        story: "For my final-year project, I explored whether rainfall could help predict street flooding. The map lets you replay past storms and compare predictions with water levels from 27 sensors in New York City.",
       },
       {
         title: "Library Management System",
+        cover: "/desktop/library-repository.webp",
+        coverAlt: "GitHub repository preview for the Library Management System backend",
         year: 2026,
         tags: ["Node.js", "Express", "MySQL"],
         link: "https://github.com/Ayush-Simon/library_management_system",
-        story: "A backend for a college library, with separate access for students and librarians and a procurement workflow for adding books to the collection.",
+        story: "I worked on the part of a college library app that manages books and accounts. Students and librarians have different permissions, and librarians can add new books.",
       },
     ],
   },
@@ -61,10 +68,11 @@ export const tracks: Track[] = [
       {
         title: "Simonfolio",
         year: 2026,
-        tags: ["Next.js", "GSAP", "interaction design"],
-        cover: wavingPortrait.src,
+        tags: ["portfolio", "animation", "interaction design"],
+        cover: "/desktop/simonfolio-home.webp",
+        coverAlt: "Simonfolio homepage with a pixel headline and DJ avatar on a green LCD-style screen",
         link: "https://github.com/Ayush-Simon/simonfolio",
-        story: "A portfolio that follows the sky in Bhubaneswar. Explore the waving avatar, scroll-driven record and interactive design experiments.",
+        story: "I built this site to put my design projects, music and video edits in one place. The DJ controller turns as you scroll through the page.",
       },
     ],
   },

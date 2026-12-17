@@ -1,19 +1,20 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { gsap, MQ } from "@/lib/gsap";
+import { usePathname } from "next/navigation";
 
 /**
  * Small dot that follows the pointer. Over anything with data-cursor="label"
  * it grows into a pill showing that label. Off on touch devices.
  */
 export default function Cursor() {
+  const onDesktop = usePathname() === "/";
   const dot = useRef<HTMLDivElement>(null);
   const [enabled, setEnabled] = useState(false);
   const [label, setLabel] = useState("");
 
   useEffect(() => {
-    const mq = window.matchMedia(MQ.finePointer);
+    const mq = window.matchMedia("(hover: hover) and (pointer: fine)");
     const update = () => setEnabled(mq.matches);
     update();
     mq.addEventListener("change", update);
@@ -21,31 +22,21 @@ export default function Cursor() {
   }, []);
 
   useEffect(() => {
-    if (!enabled || !dot.current) return;
+    if (onDesktop || !enabled || !dot.current) return;
     const el = dot.current;
-    document.documentElement.classList.add("has-cursor");
-    const reduced = window.matchMedia(MQ.reduced).matches;
-    const dur = reduced ? 0 : 0.35;
-    const x = gsap.quickTo(el, "x", { duration: dur, ease: "power3" });
-    const y = gsap.quickTo(el, "y", { duration: dur, ease: "power3" });
-    let shown = false;
-
     const move = (e: PointerEvent) => {
       if (e.pointerType !== "mouse") return;
-      if (!shown) {
-        gsap.set(el, { x: e.clientX, y: e.clientY });
-        gsap.to(el, { autoAlpha: 1, duration: 0.2 });
-        shown = true;
-      }
-      x(e.clientX);
-      y(e.clientY);
+      el.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0)`;
+      el.style.visibility = "visible";
+      el.style.opacity = "1";
+      document.documentElement.classList.add("has-cursor");
       const target = (e.target as Element | null)?.closest<HTMLElement>("[data-cursor], a, button, input");
       setLabel(target ? target.dataset.cursor ?? "" : "");
       el.dataset.hover = target ? "true" : "false";
     };
     const leave = () => {
-      gsap.to(el, { autoAlpha: 0, duration: 0.2 });
-      shown = false;
+      el.style.visibility = "hidden";
+      document.documentElement.classList.remove("has-cursor");
     };
 
     window.addEventListener("pointermove", move, { passive: true });
@@ -55,13 +46,14 @@ export default function Cursor() {
       window.removeEventListener("pointermove", move);
       document.documentElement.removeEventListener("pointerleave", leave);
     };
-  }, [enabled]);
+  }, [enabled, onDesktop]);
 
-  if (!enabled) return null;
+  if (onDesktop || !enabled) return null;
 
   return (
     <div
       ref={dot}
+      data-site-cursor
       aria-hidden
       data-hover="false"
       className="group pointer-events-none fixed left-0 top-0 z-[100] invisible opacity-0"
