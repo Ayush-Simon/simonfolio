@@ -150,7 +150,7 @@ export default function ProjectWindows({ projects }: { projects: Project[] }) {
             <p>{project.story}</p>
             {project.decision && <p className="project-decision">{project.decision}</p>}
             {project.title === "Groove" && <p><a href="/groove/">Read the full case study</a></p>}
-            {project.title === "Simonfolio" && <p><a href="/archive/">See previous designs</a></p>}
+            {project.title === "Simonfolio" && <p><a href="/archive/">See the first LCD design</a></p>}
             {project.link && <a href={project.link} target="_blank" rel="noreferrer">View source on GitHub</a>}
           </div>
           <div className="desk-dialog-nav">
